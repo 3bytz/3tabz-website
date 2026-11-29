@@ -47,7 +47,7 @@ Casting: a woman in her 30s with medium-brown skin and natural hair, wearing a s
 Cast variants (swap the "Casting" line):
 - `a man in his 60s with fair skin, short grey hair and reading glasses pushed up on his head, wearing a light blue cotton shirt`
 - `a woman in her 40s of South Asian heritage, wearing a mustard cardigan, a simple gold bracelet on her wrist`
-- `a Nigerian man in his late 20s with dark skin and a short fade, wearing a sage-green T-shirt, in a bright apartment with a ceiling fan`
+- `a African man in his late 20s with dark skin and a short fade, wearing a sage-green T-shirt, in a bright apartment with a ceiling fan`
 - `an older Black woman in her 70s with silver hair, wearing a patterned headwrap in muted greens, seated at a dining table`
 
 ---
@@ -72,7 +72,7 @@ Cast variants:
 ```
 Scene 3, 5 seconds, vertical 9:16.
 Split-feeling story with no split screen: in a city flat in the evening, a woman in her 30s checks her phone and visibly relaxes, letting out a small breath and smiling. Then a gentle match-cut to a sunlit living room in a different country where her mother, in her 60s, sets a glass of water down beside a weekly pill organiser. Same sage and linen palette in both places, warm light, no text anywhere.
-Casting: Nigerian family, daughter living in London, mother in Lagos; or swap for any family separated by distance.
+Casting: African family, daughter living in London, mother in Lagos; or swap for any family separated by distance.
 ```
 
 ---

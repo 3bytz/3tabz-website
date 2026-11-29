@@ -206,10 +206,10 @@ Automate P1–P16 and P20–P27 as a Postman/Newman or k6 suite in CI against st
 5. Audit logs live in MongoDB (TTL 2 years) — not yet WORM.
 6. Admin WebAuthn not implemented (TOTP only).
 7. Pentest suite not automated yet; an external pentest before public launch is strongly recommended.
-8. Hosting region is `us-east-1`: health data leaves Nigeria — requires NDPA s.41–43 transfer basis (see Privacy Policy) or a move to an in-country/adequate region.
+8. Hosting region is `us-east-1`: health data leaves Africa — requires NDPA s.41–43 transfer basis (see Privacy Policy) or a move to an in-country/adequate region.
 
 ## Sources
 - [OWASP ASVS 4.0.3](https://owasp.org/www-project-application-security-verification-standard/) · [OWASP MASVS](https://mas.owasp.org/MASVS/)
 - [Next.js security update, 11 Dec 2025 (CVE-2025-55184/55183/67779)](https://nextjs.org/blog/security-update-2025-12-11)
-- [Nigeria Data Protection Act 2023 (KPMG copy of the Act)](https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf) — s.30, s.34–38, s.39, s.40, s.41–43
-- [NDPC GAID 2025](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf) · [Mondaq summary of GAID 2025](https://www.mondaq.com/nigeria/privacy-protection/1608902/review-of-nigeria-data-protection-act-ndpa-2023-gaid-2025-%7C-data-privacy-in-nigeria)
+- [Africa Data Protection Act 2023 (KPMG copy of the Act)](https://assets.kpmg.com/content/dam/kpmg/ng/pdf/Africa-data-protection-act2023.pdf) — s.30, s.34–38, s.39, s.40, s.41–43
+- [NDPC GAID 2025](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf) · [Mondaq summary of GAID 2025](https://www.mondaq.com/Africa/privacy-protection/1608902/review-of-Africa-data-protection-act-ndpa-2023-gaid-2025-%7C-data-privacy-in-Africa)

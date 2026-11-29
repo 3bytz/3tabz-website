@@ -205,6 +205,24 @@
     </div>
   </section>
 
+  <section id="community">
+    <div class="container split">
+      <div>
+        <div class="kicker">Community</div>
+        <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1">Talk to people who actually get it.</h2>
+        <p style="color:var(--ink-soft);font-size:17px;margin:12px 0 4px">Living with a long-term condition can be lonely. Inside 3TABZ there is a calm, moderated space to ask, vent and celebrate — with people living the same thing.</p>
+        <ul class="ticks">
+          <li>Groups for chronic pain &amp; fatigue, sickle cell, diabetes, blood pressure, mind &amp; mood, caregivers, and people still searching for a diagnosis.</li>
+          <li>Post anonymously if you want. Text only — no photos, no doxxing.</li>
+          <li>React with a hug or a “me too”, reply to anyone, and pick your notifications: every post, replies only, or mute.</li>
+          <li>Real moderation: report and block in one tap. Posts that suggest someone is in danger show crisis lines and alert our team.</li>
+        </ul>
+        <p style="color:var(--muted);font-size:13px;margin-top:10px">Peer support, not medical advice. Never change a medicine without your clinician.</p>
+      </div>
+      <img src="/img/screen-today.webp" alt="3TABZ app home screen" width="320" height="692" loading="lazy" />
+    </div>
+  </section>
+
   <section>
     <div class="container">
       <div class="band">
@@ -216,6 +234,17 @@
           <div class="cell"><b>In your control</b><span>Export everything or delete your account from inside the app at any time.</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="stories" hidden>
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">In their words</div>
+        <h2>People using 3TABZ, unedited.</h2>
+        <p id="stories-summary">Real reviews written in the app and published with permission.</p>
+      </div>
+      <div id="stories-list" class="pains"></div>
     </div>
   </section>
 
@@ -246,7 +275,8 @@
           <a class="btn btn-ghost" href="/subscribe?plan=family_yearly">Choose Care Circle</a>
         </div>
       </div>
-      <p style="margin-top:16px;color:var(--muted);font-size:14px">Already subscribed in the App Store or Google Play? You are all set. Subscriptions bought on this site unlock Pro in the app when you sign in with the same email.</p>
+      <p style="margin-top:16px;color:var(--muted);font-size:14px">In Africa you can also buy a one-time Pro pass (1, 3 or 12 months) by bank transfer, USSD or card — no auto-renewal, no card needed. Got a voucher code? <a href="/redeem">Redeem it here</a>.</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:14px">Already subscribed in the App Store or Google Play? You are all set. Subscriptions bought on this site unlock Pro in the app when you sign in with the same email.</p>
     </div>
   </section>
 
@@ -259,6 +289,9 @@
         <details><summary>Which countries do you support?</summary><p>3TABZ works worldwide in English, with local emergency numbers, local currency for meal costs, and region-aware examples. More languages are on the way.</p></details>
         <details><summary>Can my family see my medicines?</summary><p>Only if you invite them, and only what you allow. You can remove anyone from your care circle in one tap.</p></details>
         <details><summary>How do I cancel Pro?</summary><p>If you subscribed in the App Store or Google Play, cancel in your store account settings. If you subscribed on this website, open your <a href="/account">account page</a>. Your reminders and records stay free either way.</p></details>
+        <details><summary>My card keeps failing on the App Store or Play Store. Can I pay another way?</summary><p>Yes. On <a href="/subscribe">3tabz.com/subscribe</a> you can pay in naira with Paystack — bank transfer, USSD or card — for a one-time 1, 3 or 12-month pass. Sign in with the same email you use in the app and Pro switches on automatically.</p></details>
+        <details><summary>I can't afford Pro right now.</summary><p>The essentials are free forever. We also give out voucher codes through support groups and partners. If you have one, <a href="/redeem">redeem it here</a>, or email support@3tabz.com.</p></details>
+        <details><summary>Is there a community?</summary><p>Yes — moderated, text-only peer-support groups inside the app, with anonymous posting and per-group notification settings.</p></details>
         <details><summary>Do you sell or share my data?</summary><p>No. We do not sell personal data, we do not run ads, and we do not use third-party tracking in the app. Read the <a href="/privacy">privacy policy</a>.</p></details>
       </div>
     </div>
@@ -276,6 +309,7 @@
       <p class="footer-legal" style="margin-top:8px">© <span id="yr">2026</span> 3TABZ. Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC.</p>
     </div>
   </footer>
+  <script src="/vendor/axios.min.js" defer></script>
   <script src="/landing.js" defer></script>
 </body>
 </html>

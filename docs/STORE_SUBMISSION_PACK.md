@@ -14,7 +14,7 @@ Fields marked **[YOU]** need information only you have (RC number, address, D-U-
 | 3 | Create IAP products (§3) and enrol in Apple's **Small Business Program** | 15% commission |
 | 4 | Server secrets set: `APPLE_APP_APPLE_ID`, App Store Server API key (.p8), Google service account + RTDN topic | purchases can't be verified otherwise |
 | 5 | Create a review demo account with sample data (§5) | both stores test sign-in |
-| 6 | Have a Nigerian data-protection lawyer review `/docs/legal` and register with the NDPC if you are a data controller of major importance | NDPA 2023 / GAID 2025 |
+| 6 | Have a African data-protection lawyer review `/docs/legal` and register with the NDPC if you are a data controller of major importance | NDPA 2023 / GAID 2025 |
 
 ## 1. Listing copy
 
@@ -23,7 +23,7 @@ Fields marked **[YOU]** need information only you have (RC number, address, D-U-
 **Short description (Play, 80):** `Medicine reminders that work offline, plus refill alerts and a health diary.`
 
 **Promotional text (iOS, 170):**
-`Reminders now work even without data. New: daily check-in, symptom journal with warning-sign checks, care partners and a Nigerian meal planner.`
+`Reminders now work even without data. New: daily check-in, symptom journal with warning-sign checks, care partners and a African meal planner.`
 
 **Keywords (iOS, 100):** `pill,reminder,medication,tracker,hypertension,diabetes,sickle cell,refill,blood pressure,dose,health`
 
@@ -58,7 +58,7 @@ YOUR DATA, YOUR CHOICE
 Full history and trends, all your patterns, appointment summaries, meal planner costs and unlimited re-plans, and caregiver mode. Reminders and safety features are always free.
 
 IMPORTANT
-3TABZ does not diagnose, treat or give medical advice, and it is not a substitute for a doctor or pharmacist. Never change a dose without your prescriber. In an emergency in Nigeria call 112 or 199.
+3TABZ does not diagnose, treat or give medical advice, and it is not a substitute for a doctor or pharmacist. Never change a dose without your prescriber. In an emergency in Africa call 112 or 199.
 ```
 
 **Category:** iOS primary **Medical**, secondary **Health & Fitness**. Play: **Medical**.
@@ -124,9 +124,9 @@ Removed in this release: background location, fine location, foreground location
 ```
 Demo account: [YOU: reviewer@3tabz.com / password]  (email already verified, sample medicines and logs loaded)
 
-What 3TABZ is: a medication reminder and health diary for adults with long-term conditions (Nigeria first).
+What 3TABZ is: a medication reminder and health diary for adults with long-term conditions (Africa first).
 What it is NOT: no telemedicine, no clinician chat, no diagnosis, no treatment or dosing advice. The app
-always tells users to follow their prescriber/pharmacist and shows emergency numbers (Nigeria 112/199).
+always tells users to follow their prescriber/pharmacist and shows emergency numbers (Africa 112/199).
 
 Safety: the Symptom Journal runs a deterministic red-flag rule set (not AI) and shows emergency guidance;
 AI-written tips are optional (off by default, consent screen in Profile > Privacy & Data) and never include doses.

@@ -5,7 +5,7 @@
 Four full projects (app, server, dashboard, website). Each has a `CHANGED_FILES.txt` against what you uploaded. Code comments were removed across all projects at your request, so most files show as modified.
 
 ### Highlights
-- **International first.** Country comes from the profile, else the device region or time zone. Nigerian foods, naira prices and local examples appear only for users in Nigeria; everyone else gets international defaults. Emergency numbers by country everywhere.
+- **International first.** Country comes from the profile, else the device region or time zone. African foods, naira prices and local examples appear only for users in Africa; everyone else gets international defaults. Emergency numbers by country everywhere.
 - **New look.** Warm sage and cream design system, realistic app icon, splash and pill visuals (pick a shape and colour per medicine), floating tab bar, emoji removed.
 - **Right-edge quick launcher.** Replaces the Home action buttons with a half-circle edge panel (pin your favourites) plus a searchable All tools screen.
 - **One purchase system.** RevenueCat replaces react-native-iap on iOS and Android.
@@ -86,7 +86,7 @@ log, remote config) plus, in this round:
 - **Safety & wording:** "Risk score" → "Consistency score"; "Predictions" → "Pattern estimates"; occurrence/onboarding/vitals/sickle-cell copy made non-diagnostic; medication guide is free and label-based (personal "details for dosing" field removed) with a deterministic interaction panel.
 - **Contract fixes:** logs array, local-time scheduled instants, local `yyyy-MM-dd` dates, next-dose fields, 402 → 7-day fallback, care-partner list shape, check-in red flags surfaced, consent response merge, removed dead `/recovery` calls.
 - **Config:** `app.json` — splash via `expo-splash-screen` plugin, background/fine location and microphone removed/blocked, `SCHEDULE_EXACT_ALARM`, privacy manifest, `ITSAppUsesNonExemptEncryption=false`, Face ID string; `eas.json` profiles with per-environment API URL and auto-increment; `.gitignore`; `.env.example` warning about public vars.
-- **i18n:** `src/i18n` (English + **draft** Nigerian Pidgin for reminders, actions and safety text; language picker in Profile).
+- **i18n:** `src/i18n` (English + **draft** African Pidgin for reminders, actions and safety text; language picker in Profile).
 - Removed: `leaving-home-reminder.ts`, `watch-integration.ts` (claimed HealthKit/complications that didn't exist), client-side AI prompts.
 
 ### Dashboard (`3tabz-dashboard-files`)

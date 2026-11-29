@@ -4,7 +4,7 @@ Tick in order. Owner: [YOU] unless stated.
 
 ## A. Company & accounts
 - [ ] CAC details, registered address, DPO named → fill placeholders in `/docs/legal` and `/website`
-- [ ] Nigerian data-protection lawyer reviews Privacy Policy, Terms, Medical Disclaimer, transfer basis (NDPA s.41–43)
+- [ ] African data-protection lawyer reviews Privacy Policy, Terms, Medical Disclaimer, transfer basis (NDPA s.41–43)
 - [ ] NDPC: check whether 3tabz is a data controller of major importance and register; plan the annual compliance audit (GAID 2025)
 - [ ] D-U-N-S number; Apple Developer **organisation** account; Google Play **organisation** account
 - [ ] Apple Small Business Program enrolment; Paid Apps agreement, tax and bank info (both stores)

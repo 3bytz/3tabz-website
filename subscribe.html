@@ -68,7 +68,9 @@
           <p>Open the 3TABZ app and pull down on the Today screen to refresh. To change or cancel your plan, go to <a href="/account">your account</a>.</p>
         </div>
         <div id="plan-area" class="stack">
+          <div id="discount" class="note" hidden></div>
           <div id="providers" class="chips"></div>
+          <div id="kinds" class="chips" hidden></div>
           <div id="plans" class="stack"></div>
           <button id="pay" class="btn btn-primary" type="button">Continue to secure checkout</button>
           <p id="legal" class="legal"></p>
@@ -78,6 +80,7 @@
       </div>
   </main>
   <footer><div class="container"><div class="footer-links"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/subscription-terms">Subscription terms</a><a href="/medical-disclaimer">Medical disclaimer</a></div><p class="footer-legal">3TABZ is a self-management tool, not a medical device. Payments are processed securely by our payment partners; 3TABZ never sees your full card number.</p></div></footer>
+  <script src="/vendor/axios.min.js" defer></script>
   <script src="/billing.js" defer></script>
 </body>
 </html>
