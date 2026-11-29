@@ -15,15 +15,13 @@
     if (p1.length < 8 || p1.length > 72) { m.textContent = 'Use 8 to 72 characters.'; return; }
     if (p1 !== p2) { m.textContent = 'The passwords do not match.'; return; }
     b.disabled = true; m.textContent = 'Saving…';
-    fetch(API + '/auth/reset-password', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit',
-      body: JSON.stringify({ token: token, newPassword: p1 })
-    }).then(function (r) {
-      if (r.ok) { f.innerHTML = '<p><strong>Password changed.</strong> Open 3TABZ and sign in with your new password.</p>'; token = ''; return; }
-      return r.json().catch(function () { return {}; }).then(function (j) {
-        m.textContent = (j && j.message) ? String(j.message) : 'This link has expired or was already used. Request a new one in the app.';
+    window.axios.post(API + '/auth/reset-password', { token: token, newPassword: p1 }, { timeout: 15000, withCredentials: false, validateStatus: function () { return true; } })
+      .then(function (r) {
+        if (r.status >= 200 && r.status < 300) { f.innerHTML = '<p><strong>Password changed.</strong> Open 3TABZ and sign in with your new password.</p>'; token = ''; return; }
+        var j = r.data || {};
+        m.textContent = j.message ? String(Array.isArray(j.message) ? j.message.join(' ') : j.message) : 'This link has expired or was already used. Request a new one in the app.';
         b.disabled = false;
-      });
-    }).catch(function () { m.textContent = 'No connection. Please try again.'; b.disabled = false; });
+      })
+      .catch(function () { m.textContent = 'No connection. Please try again.'; b.disabled = false; });
   });
 })();

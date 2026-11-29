@@ -24,7 +24,7 @@ Scope: server (NestJS), mobile app (Expo), admin dashboard (Next.js), website. T
 | 8 | Inventory | Pill count updated with read-then-write | Lost updates when two devices log at once | Single atomic update (`$add` / `$max(0, …)` pipeline) |
 | 9 | Billing | New web and RevenueCat endpoints | Forged webhooks, replay, account takeover through checkout | Stripe signature (5-minute tolerance), Paystack HMAC-SHA512 on the raw body, RevenueCat shared secret with constant-time compare; idempotency ledger; one subscription can belong to one account (unique index); web sign-in via one-time email code with per-email and per-IP limits; billing tokens signed with a separate derived key and audience; tested in `billing.spec.ts` |
 | 10 | Dashboard | Stale `task-definition copy.json` used the execution role as the task role | Anyone deploying it would grant the app the execution role's permissions | File removed; use `task-definition.json` and `task-definition.worker.json` only |
-| 11 | Copy | AI disclaimer, website and app emergency text said "112 (Nigeria)" to everyone | Wrong advice for US/UK users in an emergency | Local number by country in the app; neutral examples on the website and in AI disclaimers |
+| 11 | Copy | AI disclaimer, website and app emergency text said "112 (Africa)" to everyone | Wrong advice for US/UK users in an emergency | Local number by country in the app; neutral examples on the website and in AI disclaimers |
 | 12 | Website | No CSP; legal pages allowed framing via missing headers on some paths | Clickjacking and script injection surface | Strict CSP (self + Google Fonts + API), `frame-ancestors 'none'`, Permissions-Policy, no-store and no-referrer on billing pages |
 
 ## 2b. Independent review pass (second reviewer, same day)
@@ -42,7 +42,7 @@ A separate reviewer read the new billing, cron and storage code without seeing m
 | R7 | Inventory "consumed" entries replaced the count instead of subtracting | Treated as a subtraction, floored at 0 |
 | R8 | Paystack customer links lived only in Redis for 30 days, and unlinked events were dropped | Link stored on the user record; unlinked events return 503 so Paystack retries |
 | R9 | Long cron runs could outlive their lock | Locks renew themselves while the job runs; released only by their owner |
-| R10 | Default country was Nigeria for every new user | Country comes from the profile or the device time zone; `scripts/fix-default-country.ts` cleans old rows |
+| R10 | Default country was Africa for every new user | Country comes from the profile or the device time zone; `scripts/fix-default-country.ts` cleans old rows |
 | R11 | Two webhooks for one purchase could send two "plan active" emails; renewals could drop Pro for minutes | The email is sent only by the update that actually changed the status; active web plans carry a 1–2 day renewal buffer |
 | R12 | A subscription could be rewritten by a webhook carrying another user's ID | Upserts are scoped to the owning user; clashes return 409 |
 | R13 | Two entitlement recalculations for one user could race | Per-user Redis lock with a short wait |

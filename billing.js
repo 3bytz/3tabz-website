@@ -3,7 +3,8 @@
   var mode = document.body.getAttribute('data-mode') || 'subscribe';
   var KEY = '3tabz_billing_session';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { email: '', token: null, session: null, plan: null, provider: null };
+  var state = { email: '', token: null, session: null, plan: null, provider: null, kind: null, pass: null };
+  var http = window.axios.create({ baseURL: api, timeout: 20000, withCredentials: false, validateStatus: function () { return true; } });
   var params = new URLSearchParams(location.search);
   if (params.get('plan')) state.plan = params.get('plan');
 
@@ -16,7 +17,7 @@
   }
 
   function show(step) {
-    ['step-email', 'step-code', 'step-plans', 'step-account', 'step-busy'].forEach(function (s) {
+    ['step-email', 'step-code', 'step-plans', 'step-account', 'step-redeem', 'step-busy'].forEach(function (s) {
       var el = $(s);
       if (el) el.hidden = s !== step;
     });
@@ -33,17 +34,20 @@
   function call(path, body, auth) {
     var headers = { 'content-type': 'application/json' };
     if (auth && state.token) headers.authorization = 'Bearer ' + state.token;
-    return fetch(api + path, { method: 'POST', headers: headers, body: JSON.stringify(body || {}), credentials: 'omit' })
+    return http.post(path, body || {}, { headers: headers })
       .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok) {
-            var m = j && (Array.isArray(j.message) ? j.message.join(' ') : j.message);
-            var err = new Error(m || 'Something went wrong. Please try again.');
-            err.status = r.status;
-            throw err;
-          }
-          return j && j.data !== undefined ? j.data : j;
-        });
+        var j = r.data || {};
+        if (r.status < 200 || r.status >= 300) {
+          var m = j && (Array.isArray(j.message) ? j.message.join(' ') : j.message);
+          var err = new Error(r.status === 429 ? 'Too many attempts. Please wait a few minutes and try again.' : (m || 'Something went wrong. Please try again.'));
+          err.status = r.status;
+          throw err;
+        }
+        return j && j.data !== undefined ? j.data : j;
+      }, function () {
+        var err = new Error('No connection. Check your internet and try again.');
+        err.status = 0;
+        throw err;
       });
   }
 
@@ -96,6 +100,28 @@
     }
     var order = ['pro_yearly', 'pro_monthly', 'family_yearly'];
     if (!state.provider) state.provider = s.providers[0];
+    var passes = (state.provider === 'paystack' && s.passes) ? s.passes : [];
+    var disc = s.discount;
+    var dEl = $('discount');
+    if (dEl) {
+      dEl.hidden = !disc;
+      if (disc) dEl.textContent = disc.code + ': ' + disc.percentOff + '% off is applied to your first web payment.';
+    }
+    if (!state.kind) state.kind = passes.length ? 'pass' : 'sub';
+    if (!passes.length) state.kind = 'sub';
+    var kinds = $('kinds');
+    if (kinds) {
+      kinds.innerHTML = '';
+      kinds.hidden = !passes.length;
+      [['pass', 'One-time pass \u00B7 bank transfer, USSD or card \u00B7 no auto-renew'], ['sub', 'Subscription \u00B7 card \u00B7 renews automatically']].forEach(function (k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.kind === k[0] ? ' on' : '');
+        b.textContent = k[1];
+        b.onclick = function () { state.kind = k[0]; renderPlans(s); };
+        kinds.appendChild(b);
+      });
+    }
     var providers = $('providers');
     providers.innerHTML = '';
     if (s.providers.length > 1) {
@@ -108,6 +134,26 @@
         b.onclick = function () { state.provider = p; renderPlans(s); };
         providers.appendChild(b);
       });
+    }
+    if (state.kind === 'pass' && passes.length) {
+      if (!state.pass || !passes.some(function (p) { return p.id === state.pass; })) state.pass = (passes[1] || passes[0]).id;
+      passes.forEach(function (p) {
+        var row = document.createElement('label');
+        row.className = 'plan-row' + (state.pass === p.id ? ' on' : '');
+        var amount = disc ? Math.max(10000, Math.round(p.amountMinor * (100 - disc.percentOff) / 100)) : p.amountMinor;
+        if (disc && disc.percentOff >= 100) amount = 0;
+        row.innerHTML = '<input type="radio" name="plan" ' + (state.pass === p.id ? 'checked' : '') + ' /><span class="pl"><b></b><small></small></span><span class="pp"></span>';
+        row.querySelector('b').textContent = p.days === 30 ? '1 month' : p.days === 90 ? '3 months' : '12 months';
+        row.querySelector('small').textContent = 'Pro for ' + p.days + ' days \u00B7 ' + fmt(Math.round(amount / (p.days / 30)), p.currency) + ' a month';
+        row.querySelector('.pp').textContent = (disc ? fmt(amount, p.currency) + ' (was ' + fmt(p.amountMinor, p.currency) + ')' : fmt(p.amountMinor, p.currency));
+        row.onclick = function () { state.pass = p.id; renderPlans(s); };
+        list.appendChild(row);
+      });
+      var selPass = passes.find(function (p) { return p.id === state.pass; });
+      $('legal').textContent = selPass
+        ? 'One payment. Pro runs for ' + selPass.days + ' days from today (added after any Pro you already have) and then simply stops. Nothing renews and no card is stored. Your reminders and records are always free.'
+        : '';
+      return;
     }
     var prices = s.prices.filter(function (x) { return x.provider === state.provider; })
       .sort(function (a, b) { return order.indexOf(a.plan) - order.indexOf(b.plan); });
@@ -158,6 +204,7 @@
     return call('/billing/web/session', { country: hint() }, true)
       .then(function (s) {
         if (mode === 'account') { renderAccount(s); show('step-account'); }
+        else if (mode === 'redeem') { $('redeem-who').textContent = s.email; show('step-redeem'); var c = $('redeem-code'); if (c) c.focus(); }
         else { renderPlans(s); show('step-plans'); }
       })
       .catch(function (e) {
@@ -198,6 +245,13 @@
 
   var pay = $('pay');
   if (pay) pay.addEventListener('click', function () {
+    if (state.kind === 'pass' && state.pass) {
+      pay.disabled = true;
+      call('/billing/web/checkout-pass', { pass: state.pass, country: hint() }, true)
+        .then(function (r) { if (r && r.url && (/^https:\/\//.test(r.url) || r.free)) location.href = r.url; })
+        .catch(function (e) { msg('plans-msg', e.message, 'danger'); pay.disabled = false; });
+      return;
+    }
     if (!state.plan || !state.provider) return;
     pay.disabled = true;
     call('/billing/web/checkout', { plan: state.plan, provider: state.provider, country: hint() }, true)
@@ -212,6 +266,27 @@
       .then(function (r) { if (r && r.url && /^https:\/\//.test(r.url)) location.href = r.url; })
       .catch(function (e) { msg('acct-msg', e.message, 'danger'); manage.disabled = false; });
   });
+
+  var redeemForm = $('redeem-form');
+  if (redeemForm) {
+    var pre = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+    if (pre) $('redeem-code').value = pre;
+    redeemForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var code = $('redeem-code').value.trim().toUpperCase();
+      if (code.length < 4) { msg('redeem-msg', 'Enter the code you were given.', 'warn'); return; }
+      var btn = $('redeem-btn');
+      btn.disabled = true;
+      call('/billing/web/redeem', { code: code }, true)
+        .then(function (r) {
+          msg('redeem-msg', r.message + (r.kind === 'pro_days' ? ' Open the 3TABZ app and pull down on Today to refresh.' : ''), '');
+          if (r.kind === 'percent_off') { var go = $('redeem-next'); if (go) go.hidden = false; }
+          $('redeem-code').value = '';
+        })
+        .catch(function (e) { msg('redeem-msg', e.message, 'danger'); })
+        .finally(function () { btn.disabled = false; });
+    });
+  }
 
   document.querySelectorAll('[data-signout]').forEach(function (b) { b.addEventListener('click', signOut); });
 

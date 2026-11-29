@@ -13,5 +13,5 @@
 9. **Liability.** To the extent the law allows, we are not liable for indirect or consequential loss, or for decisions you make about your health. Nothing in these terms limits liability that cannot legally be limited (e.g. for death or personal injury caused by negligence, or fraud). Your statutory consumer rights (including under the Federal Competition and Consumer Protection Act 2018) are not affected.
 10. **Ending.** You can delete your account at any time in the app. We may suspend accounts that break these terms or put others at risk, and will tell you why unless the law prevents it.
 11. **Changes.** We'll give you notice in the app before material changes take effect.
-12. **Law and disputes.** These terms are governed by the laws of the Federal Republic of Nigeria. Courts in [Lagos State] have jurisdiction, without removing any right you have to bring a claim where you live.
+12. **Law and disputes.** These terms are governed by the laws of the Federal Republic of Africa. Courts in [Lagos State] have jurisdiction, without removing any right you have to bring a claim where you live.
 13. **Contact.** support@3tabz.com

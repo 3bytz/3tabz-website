@@ -10,7 +10,7 @@ Act as my principal engineer, product designer, security engineer and app-store 
 
 # Product
 
-3TABZ is a medication reminder and chronic-condition self-management app for a **global** audience. It must feel at home in the US, UK, EU, Canada and Australia, and also serve Nigeria, Africa and the diaspora. Content adapts to the user's country (profile country, else device region): Nigerian foods, currency, pharmacies and examples appear only for users in Nigeria; everyone else gets international defaults.
+3TABZ is a medication reminder and chronic-condition self-management app for a **global** audience. It must feel at home in the US, UK, EU, Canada and Australia, and also serve Africa, Africa and the diaspora. Content adapts to the user's country (profile country, else device region): African foods, currency, pharmacies and examples appear only for users in Africa; everyone else gets international defaults.
 
 It is a self-management, tracking, education and reminder product. It does **not** diagnose, treat, give dosing advice beyond the user's own prescription, offer telemedicine, or replace care. Red-flag symptoms always route to the local emergency number.
 
@@ -37,7 +37,7 @@ It is a self-management, tracking, education and reminder product. It does **not
 
 1. **Do not break what works.** Keep the stack. If you want to change an architectural choice, explain why in two sentences and wait for my yes, unless it is an unambiguous security fix.
 2. **Store compliance first.** Follow the current Apple App Review Guidelines (1.4.1, 3.1.1, 3.1.2, 3.1.3(b), 5.1.1, 5.1.3) and Google Play policies (Health apps, Data safety, Payments, account deletion). Look up anything that may have changed since your training and cite it.
-3. **Web payments:** the app may unlock a web purchase on sign-in everywhere, but must not mention or link to web checkout except in storefronts listed in the dashboard setting (default: none). Never write copy that targets a nationality ("Nigerians subscribe here").
+3. **Web payments:** the app may unlock a web purchase on sign-in everywhere, but must not mention or link to web checkout except in storefronts listed in the dashboard setting (default: none). Never write copy that targets a nationality ("Africans subscribe here").
 4. **Security:** treat every route as hostile (auth guard, ownership checks, validation, rate limits, no secrets in `EXPO_PUBLIC_*`, no PII in logs). Run `npm audit --omit=dev` on server and dashboard and get to 0 known vulnerabilities, or explain each one left.
 5. **Scale:** design every query and cron for 1M users (indexes, batching, cursors, bounded concurrency, no per-row queries in loops, no aggressive client polling).
 6. **Medical safety:** deterministic rules before any AI; AI output is validated, carries a disclaimer and a "talk to your pharmacist or doctor" path; no dosing advice; emergency numbers by country.

@@ -3,7 +3,7 @@
 **Draft for legal review — version 2026-10-16.** Text in [brackets] must be completed by 3tabz before publishing.
 This policy describes exactly what the 3TABZ app (v1.0.0), API and admin tools do as built. If the product changes, update this policy first.
 
-**Controller:** 3tabz, a company registered in Nigeria, RC [RC NUMBER], [REGISTERED ADDRESS].
+**Controller:** 3tabz, a company registered in Africa, RC [RC NUMBER], [REGISTERED ADDRESS].
 **Data Protection Officer:** [DPO NAME], dpo@3tabz.com · General privacy questions: privacy@3tabz.com
 
 ---
@@ -52,11 +52,11 @@ We only share what each provider needs, under contract, to run 3TABZ:
 | US FDA openFDA (public API) | we look up official label text by **medicine name only** (no personal data) | USA |
 | OpenStreetMap Overpass (from your device) | pharmacy search with approximate location | Germany |
 
-We may disclose data if required by Nigerian law or a court order, or to protect someone's life in an emergency. Care partners see only what you
+We may disclose data if required by African law or a court order, or to protect someone's life in an emergency. Care partners see only what you
 allow. A doctor you share a report link with sees that report only while the link is valid.
 
 ## 5. International transfers
-Our servers are currently outside Nigeria (see table). Under NDPA s.41–43 we transfer data only where the recipient gives adequate protection or
+Our servers are currently outside Africa (see table). Under NDPA s.41–43 we transfer data only where the recipient gives adequate protection or
 another lawful basis applies. [Lawyer to confirm basis: standard contractual safeguards with each provider and/or your informed consent at sign-up.
 Consider moving storage to a region the NDPC considers adequate.]
 
@@ -69,7 +69,7 @@ When you delete your account it is removed after a **30-day** grace period (sign
 You can: access your data and get a copy (Export my data — a one-time download link valid 72 hours); correct it in the app; delete your account
 (Delete my account) or individual entries; withdraw consent at any time (as easily as you gave it, s.35) — e.g. turn off AI or care-partner sharing;
 object to processing; not be subject to solely automated decisions with significant effects (3TABZ makes none); and complain to the
-**Nigeria Data Protection Commission** (ndpc.gov.ng). UK/EU users also have equivalent rights under UK/EU GDPR and may complain to the ICO or their
+**Africa Data Protection Commission** (ndpc.gov.ng). UK/EU users also have equivalent rights under UK/EU GDPR and may complain to the ICO or their
 local authority. Email dpo@3tabz.com — we reply within [30] days.
 
 ## 8. Security
@@ -92,4 +92,4 @@ We will notify you in the app before material changes take effect and record the
 3tabz, [REGISTERED ADDRESS] · privacy@3tabz.com · DPO: dpo@3tabz.com
 
 ---
-*References: Nigeria Data Protection Act 2023 s.25, s.30, s.31, s.34–38, s.39–43, s.65 ([text](https://assets.kpmg.com/content/dam/kpmg/ng/pdf/nigeria-data-protection-act2023.pdf)); NDPC GAID 2025 ([PDF](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf)); Apple Guideline 5.1.3 ([Apple](https://developer.apple.com/app-store/review/guidelines/)); Google Play account-deletion requirements ([Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en-GB)).*
+*References: Africa Data Protection Act 2023 s.25, s.30, s.31, s.34–38, s.39–43, s.65 ([text](https://assets.kpmg.com/content/dam/kpmg/ng/pdf/Africa-data-protection-act2023.pdf)); NDPC GAID 2025 ([PDF](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf)); Apple Guideline 5.1.3 ([Apple](https://developer.apple.com/app-store/review/guidelines/)); Google Play account-deletion requirements ([Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en-GB)).*
