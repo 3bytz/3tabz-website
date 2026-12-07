@@ -17,6 +17,62 @@
     catch (e) { return cur + ' ' + (minor / 100).toFixed(2); }
   }
   function unwrap(res) { var b = res && res.data; return b && b.data !== undefined ? b.data : b; }
+  (function loadUiCssEarly() {
+    if (document.getElementById('tabz-ui-css')) return;
+    var l = document.createElement('link');
+    l.id = 'tabz-ui-css'; l.rel = 'stylesheet'; l.href = '/ui.css';
+    document.head.appendChild(l);
+  })();
+
+  // Phone menu: the nav links are hidden below 960px, so add a menu button that opens them.
+  (function mobileMenu() {
+    var bar = document.querySelector('nav .container');
+    if (!bar || document.querySelector('.menu-btn')) return;
+    var seen = {};
+    var links = [].slice.call(document.querySelectorAll('nav .navlinks a')).filter(function (a) {
+      var h = a.getAttribute('href');
+      if (!h || seen[h]) return false;
+      seen[h] = true;
+      return true;
+    });
+    if (!links.length) return;
+    var panel = document.createElement('div');
+    panel.className = 'mobile-menu';
+    panel.id = 'mobile-menu';
+    links.forEach(function (a) {
+      var c = document.createElement('a');
+      c.href = a.getAttribute('href');
+      c.textContent = a.textContent.trim();
+      panel.appendChild(c);
+    });
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'menu-btn';
+    btn.setAttribute('aria-label', 'Open menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'mobile-menu');
+    btn.innerHTML = '<svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+      '<svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    // Keep "Get the app" and the menu button together on the right.
+    var cta = bar.querySelector(':scope > .btn') || document.querySelector('nav .btn');
+    var actions = document.createElement('div');
+    actions.className = 'nav-actions';
+    if (cta && cta.parentNode) { cta.parentNode.insertBefore(actions, cta); actions.appendChild(cta); }
+    else bar.appendChild(actions);
+    actions.appendChild(btn);
+    bar.parentNode.appendChild(panel);
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!panel.classList.contains('open')); });
+    panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+    document.addEventListener('click', function (e) { if (!panel.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) setOpen(false); });
+  })();
+
   if (!http) return;
 
   (function loadUiCss() {
@@ -72,7 +128,9 @@
         b.addEventListener('click', function () { pick(o[0]); });
         toggle.appendChild(b);
       });
-      if (grid && grid.parentNode) grid.parentNode.insertBefore(toggle, grid);
+      var title = card && card.querySelector('h3');
+      if (title) title.insertAdjacentElement('afterend', toggle);
+      else if (grid && grid.parentNode) grid.parentNode.insertBefore(toggle, grid);
     }
     pick('year');
   }

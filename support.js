@@ -1,3 +1,9 @@
+(function loadUiCss() {
+  if (document.getElementById('tabz-ui-css')) return;
+  var l = document.createElement('link');
+  l.id = 'tabz-ui-css'; l.rel = 'stylesheet'; l.href = '/ui.css';
+  document.head.appendChild(l);
+})();
 function toggleFaq(btn) {
       const item = btn.closest('.faq-item');
       const wasOpen = item.classList.contains('open');
