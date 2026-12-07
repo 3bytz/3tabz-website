@@ -1,0 +1,46 @@
+/* Loading states and the monthly/yearly switch. Loaded by the page scripts, so no HTML changes are needed. */
+
+.spin {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  vertical-align: -3px;
+  margin-right: 8px;
+  animation: tabz-spin .7s linear infinite;
+}
+.btn .spin { margin-right: 0; }
+@keyframes tabz-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 1.8s; } }
+
+button[aria-busy="true"], .btn[aria-busy="true"] { cursor: progress; opacity: .92; }
+button[aria-busy="true"]:active, .btn[aria-busy="true"]:active { transform: none; }
+
+.busy-box { display: flex; align-items: center; gap: 12px; color: var(--ink-soft, #3d4540); font-size: 15px; }
+.busy-box .spin { width: 22px; height: 22px; margin: 0; color: var(--sage-deep, #3f6b4f); }
+
+.billing-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 18px;
+  background: var(--card, #fff);
+  border: 1.5px solid var(--line, #e4e1d9);
+  border-radius: 999px;
+}
+.billing-toggle button {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font: 600 14px var(--font-body, inherit);
+  color: var(--ink-soft, #3d4540);
+  cursor: pointer;
+}
+.billing-toggle button.on { background: var(--ink, #151a17); color: #fff; }
+.billing-toggle .save { margin-left: 6px; font-size: 12px; color: var(--sage-deep, #3f6b4f); }
+.billing-toggle button.on .save { color: #cfe6d6; }
+.price-alt { margin-top: -4px; font-size: 13.5px; color: var(--muted, #6b726d); }

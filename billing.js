@@ -4,9 +4,41 @@
   var KEY = '3tabz_billing_session';
   var $ = function (id) { return document.getElementById(id); };
   var state = { email: '', token: null, session: null, plan: null, provider: null, kind: null, pass: null };
-  var http = window.axios.create({ baseURL: api, timeout: 20000, withCredentials: false, validateStatus: function () { return true; } });
+  var http = window.axios.create({ baseURL: api, timeout: 45000, withCredentials: false, validateStatus: function () { return true; } });
   var params = new URLSearchParams(location.search);
-  if (params.get('plan')) state.plan = params.get('plan');
+
+  // Loading states: a spinner on the button the person pressed, so they know we're working.
+  (function loadUiCss() {
+    if (document.getElementById('tabz-ui-css')) return;
+    var l = document.createElement('link');
+    l.id = 'tabz-ui-css'; l.rel = 'stylesheet'; l.href = '/ui.css';
+    document.head.appendChild(l);
+  })();
+  function busy(btn, on, label) {
+    if (!btn) return;
+    if (on) {
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      btn.setAttribute('data-idle', btn.innerHTML);
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML = '';
+      var s = document.createElement('span'); s.className = 'spin'; s.setAttribute('aria-hidden', 'true');
+      var t = document.createElement('span'); t.textContent = label || 'Please wait…';
+      btn.appendChild(s); btn.appendChild(t);
+      btn._slow = setTimeout(function () { t.textContent = 'Still working…'; }, 8000);
+    } else {
+      clearTimeout(btn._slow);
+      if (btn.hasAttribute('data-idle')) btn.innerHTML = btn.getAttribute('data-idle');
+      btn.removeAttribute('data-idle');
+      btn.removeAttribute('aria-busy');
+      btn.disabled = false;
+    }
+  }
+  var busyBox = $('step-busy');
+  if (busyBox) busyBox.innerHTML = '<div class="busy-box" role="status"><span class="spin" aria-hidden="true"></span><span>Loading your plan…</span></div>';
+  // Wake the server as soon as the page opens, so it is ready by the time the person presses a button.
+  try { window.axios.get(api.replace(/\/v1\/?$/, '') + '/health', { timeout: 60000 }).catch(function () { return null; }); } catch (e) { /* ignore */ }
+  if (params.get('plan')) { state.plan = params.get('plan'); state.kind = 'sub'; }
 
   function hint() {
     var tz = '';
@@ -44,8 +76,9 @@
           throw err;
         }
         return j && j.data !== undefined ? j.data : j;
-      }, function () {
-        var err = new Error('No connection. Check your internet and try again.');
+      }, function (e) {
+        var slow = e && (e.code === 'ECONNABORTED' || /timeout/i.test(String(e.message)));
+        var err = new Error(slow ? 'The server is taking longer than usual. Please try again in a moment.' : 'No connection. Check your internet and try again.');
         err.status = 0;
         throw err;
       });
@@ -218,26 +251,29 @@
     var email = $('email').value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('email-msg', 'Enter the email you use in the 3TABZ app.', 'warn'); return; }
     state.email = email;
-    $('email-btn').disabled = true;
+    msg('email-msg', '');
+    busy($('email-btn'), true, 'Sending code…');
     call('/billing/web/start', { email: email })
       .then(function () {
         $('code-email').textContent = email;
+        msg('code-msg', 'No email after a minute? Check your spam or promotions folder, and make sure this is the email you signed up with in the app.', '');
         show('step-code');
         $('code').focus();
       })
       .catch(function (e) { msg('email-msg', e.message, 'danger'); })
-      .finally(function () { $('email-btn').disabled = false; });
+      .finally(function () { busy($('email-btn'), false); });
   });
 
   $('code-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var code = $('code').value.replace(/\D/g, '');
     if (code.length !== 6) { msg('code-msg', 'Enter the 6-digit code from your email.', 'warn'); return; }
-    $('code-btn').disabled = true;
+    msg('code-msg', '');
+    busy($('code-btn'), true, 'Checking code…');
     call('/billing/web/verify', { email: state.email, code: code })
       .then(function (r) { saveToken(r.token); return loadSession(); })
       .catch(function (e) { msg('code-msg', e.message, 'danger'); })
-      .finally(function () { $('code-btn').disabled = false; });
+      .finally(function () { busy($('code-btn'), false); });
   });
 
   var back = $('code-back');
@@ -246,25 +282,25 @@
   var pay = $('pay');
   if (pay) pay.addEventListener('click', function () {
     if (state.kind === 'pass' && state.pass) {
-      pay.disabled = true;
+      busy(pay, true, 'Opening secure checkout…');
       call('/billing/web/checkout-pass', { pass: state.pass, country: hint() }, true)
-        .then(function (r) { if (r && r.url && (/^https:\/\//.test(r.url) || r.free)) location.href = r.url; })
-        .catch(function (e) { msg('plans-msg', e.message, 'danger'); pay.disabled = false; });
+        .then(function (r) { if (r && r.url && (/^https:\/\//.test(r.url) || r.free)) location.href = r.url; else busy(pay, false); })
+        .catch(function (e) { msg('plans-msg', e.message, 'danger'); busy(pay, false); });
       return;
     }
     if (!state.plan || !state.provider) return;
-    pay.disabled = true;
+    busy(pay, true, 'Opening secure checkout…');
     call('/billing/web/checkout', { plan: state.plan, provider: state.provider, country: hint() }, true)
-      .then(function (r) { if (r && r.url && /^https:\/\//.test(r.url)) location.href = r.url; })
-      .catch(function (e) { msg('plans-msg', e.message, 'danger'); pay.disabled = false; });
+      .then(function (r) { if (r && r.url && /^https:\/\//.test(r.url)) location.href = r.url; else busy(pay, false); })
+      .catch(function (e) { msg('plans-msg', e.message, 'danger'); busy(pay, false); });
   });
 
   var manage = $('manage');
   if (manage) manage.addEventListener('click', function () {
-    manage.disabled = true;
+    busy(manage, true, 'Opening…');
     call('/billing/web/portal', {}, true)
-      .then(function (r) { if (r && r.url && /^https:\/\//.test(r.url)) location.href = r.url; })
-      .catch(function (e) { msg('acct-msg', e.message, 'danger'); manage.disabled = false; });
+      .then(function (r) { if (r && r.url && /^https:\/\//.test(r.url)) location.href = r.url; else busy(manage, false); })
+      .catch(function (e) { msg('acct-msg', e.message, 'danger'); busy(manage, false); });
   });
 
   var redeemForm = $('redeem-form');
@@ -276,7 +312,7 @@
       var code = $('redeem-code').value.trim().toUpperCase();
       if (code.length < 4) { msg('redeem-msg', 'Enter the code you were given.', 'warn'); return; }
       var btn = $('redeem-btn');
-      btn.disabled = true;
+      busy(btn, true, 'Applying code…');
       call('/billing/web/redeem', { code: code }, true)
         .then(function (r) {
           msg('redeem-msg', r.message + (r.kind === 'pro_days' ? ' Open the 3TABZ app and pull down on Today to refresh.' : ''), '');
@@ -284,7 +320,7 @@
           $('redeem-code').value = '';
         })
         .catch(function (e) { msg('redeem-msg', e.message, 'danger'); })
-        .finally(function () { btn.disabled = false; });
+        .finally(function () { busy(btn, false); });
     });
   }
 
