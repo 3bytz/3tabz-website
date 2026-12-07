@@ -1,6 +1,6 @@
 (function () {
   var api = (document.querySelector('meta[name="api-base"]') || {}).content || 'https://api.3tabz.com/v1';
-  var http = window.axios ? window.axios.create({ baseURL: api, timeout: 12000, withCredentials: false }) : null;
+  var http = window.axios ? window.axios.create({ baseURL: api, timeout: 60000, withCredentials: false }) : null;
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
   var tz = '';
@@ -19,20 +19,79 @@
   function unwrap(res) { var b = res && res.data; return b && b.data !== undefined ? b.data : b; }
   if (!http) return;
 
+  (function loadUiCss() {
+    if (document.getElementById('tabz-ui-css')) return;
+    var l = document.createElement('link');
+    l.id = 'tabz-ui-css'; l.rel = 'stylesheet'; l.href = '/ui.css';
+    document.head.appendChild(l);
+  })();
+
+  function setPrice(el, p, unit) {
+    el.textContent = fmt(p.amountMinor, p.currency) + ' ';
+    var small = document.createElement('small');
+    small.textContent = '/ ' + unit;
+    el.appendChild(small);
+  }
+
+  // Pro card: a Monthly / Yearly switch. Yearly is selected by default (best value).
+  function setupProToggle(monthly, yearly) {
+    var priceEl = document.querySelector('[data-price="pro_yearly"]');
+    if (!priceEl || !yearly) return;
+    var card = priceEl.closest('.plan');
+    var cta = card && card.querySelector('a.btn');
+    var alt = document.createElement('div');
+    alt.className = 'price-alt';
+    priceEl.insertAdjacentElement('afterend', alt);
+    function pick(which) {
+      var p = which === 'month' && monthly ? monthly : yearly;
+      setPrice(priceEl, p, p.interval);
+      alt.textContent = p.interval === 'year'
+        ? fmt(Math.round(p.amountMinor / 12), p.currency) + ' a month, billed yearly'
+        : 'Billed monthly. Cancel any time.';
+      if (cta) cta.setAttribute('href', '/subscribe?plan=' + (p.interval === 'year' ? 'pro_yearly' : 'pro_monthly'));
+      if (toggle) toggle.querySelectorAll('button').forEach(function (b) {
+        var on = b.getAttribute('data-which') === which;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    var toggle = null;
+    if (monthly) {
+      var grid = document.querySelector('.pricing');
+      toggle = document.createElement('div');
+      toggle.className = 'billing-toggle';
+      toggle.setAttribute('role', 'group');
+      toggle.setAttribute('aria-label', 'Billing period');
+      var save = Math.round((1 - yearly.amountMinor / (monthly.amountMinor * 12)) * 100);
+      [['month', 'Monthly', ''], ['year', 'Yearly', save >= 5 ? 'Save ' + save + '%' : '']].forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-which', o[0]);
+        b.textContent = o[1];
+        if (o[2]) { var sv = document.createElement('span'); sv.className = 'save'; sv.textContent = o[2]; b.appendChild(sv); }
+        b.addEventListener('click', function () { pick(o[0]); });
+        toggle.appendChild(b);
+      });
+      if (grid && grid.parentNode) grid.parentNode.insertBefore(toggle, grid);
+    }
+    pick('year');
+  }
+
+  // Wake the server early, so checkout is quick when the person clicks.
+  http.get(api.replace(/\/v1\/?$/, '') + '/health', { baseURL: '' }).catch(function () { return null; });
+
   http.get('/billing/web/prices', { params: { country: country } })
     .then(function (res) {
       var d = unwrap(res);
       if (!d || !d.enabled || !d.prices || !d.prices.length) return;
       var preferred = d.providers && d.providers[0];
-      ['pro_yearly', 'family_yearly'].forEach(function (plan) {
-        var el = document.querySelector('[data-price="' + plan + '"]');
-        var p = d.prices.find(function (x) { return x.plan === plan && x.provider === preferred; }) || d.prices.find(function (x) { return x.plan === plan; });
-        if (!el || !p) return;
-        el.textContent = fmt(p.amountMinor, p.currency) + ' ';
-        var small = document.createElement('small');
-        small.textContent = '/ ' + p.interval;
-        el.appendChild(small);
-      });
+      function find(plan) {
+        return d.prices.find(function (x) { return x.plan === plan && x.provider === preferred; }) || d.prices.find(function (x) { return x.plan === plan; });
+      }
+      setupProToggle(find('pro_monthly'), find('pro_yearly'));
+      var fam = find('family_yearly');
+      var famEl = document.querySelector('[data-price="family_yearly"]');
+      if (fam && famEl) setPrice(famEl, fam, fam.interval);
       var note = document.getElementById('price-note');
       if (note) note.textContent = 'Shown in your local currency. Taxes may apply at checkout.';
     })
