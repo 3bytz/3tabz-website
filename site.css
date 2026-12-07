@@ -114,3 +114,15 @@ form button[disabled] { opacity: .5; cursor: not-allowed; }
 div.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: none; }
 .footer-legal a { color: var(--ink-soft); text-decoration: none; font-size: 14px; }
 .footer-legal a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Mobile safety (added Dec 2026) ---------- */
+/* Never let anything make a page wider than the phone screen. */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+/* Long words, emails and web addresses wrap instead of running off the edge. */
+p, li, td, th, dd, code, h1, h2, h3 { overflow-wrap: anywhere; }
+img, video { max-width: 100%; }
+@media (max-width: 960px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split img { max-width: min(320px, 100%); }
+}
